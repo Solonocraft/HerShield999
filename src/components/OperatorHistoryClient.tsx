@@ -69,6 +69,11 @@ export function OperatorHistoryClient() {
           >
             <option value="all">All Incident Types</option>
             <option value="potential_aggression">Potential Aggression</option>
+            <option value="potential_slap">Potential Slap / Strike</option>
+            <option value="potential_harassment">Potential Harassment</option>
+            <option value="potential_chain_snatching">
+              Potential Chain-Snatching
+            </option>
             <option value="suspected_collapse">Suspected Collapse</option>
             <option value="chest_clutching_warning">
               Chest-Clutching Warning

@@ -681,6 +681,8 @@ async def upload_and_process_video(
             return
 
         total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+        raw_fps = float(cap.get(cv2.CAP_PROP_FPS) or 30.0)
+        video_fps = raw_fps if 5.0 <= raw_fps <= 120.0 else 30.0
         local_detector = HerShieldDetector()
         local_buffer = PrivacyShieldBuffer(max_seconds=12.0, approx_fps=12.0)
         processed = 0
@@ -696,7 +698,12 @@ async def upload_and_process_video(
                 frame_idx += 1
                 # Process every 2nd frame on high-FPS videos to maintain smooth speed
                 if frame_idx % 2 == 1:
-                    annotated, snap, events = local_detector.process_frame(frame)
+                    annotated, snap, events = local_detector.process_frame(
+                        frame,
+                        aggression_threshold=state.aggression_threshold,
+                        collapse_confirm_seconds=state.collapse_confirm_seconds,
+                        frame_time=frame_idx / video_fps,
+                    )
                     local_buffer.push(snap)
                     processed += 1
                     for ev in events:

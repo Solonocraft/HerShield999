@@ -8,6 +8,9 @@ export type VerificationStatus =
 
 export type IncidentType =
   | "potential_aggression"
+  | "potential_slap"
+  | "potential_harassment"
+  | "potential_chain_snatching"
   | "suspected_collapse"
   | "chest_clutching_warning"
   | "chain_snatching_demo"
@@ -211,6 +214,24 @@ export const INCIDENT_TYPE_LABELS: Record<
     badge: "Heuristic Aggression Signal",
     disclaimer:
       "Experimental heuristic score based on person proximity, velocity spikes, and rapid pose shifts — not proof of a crime.",
+  },
+  potential_slap: {
+    title: "Potential Slap / Facial Strike Indicator",
+    badge: "Heuristic Strike Signal",
+    disclaimer:
+      "Experimental heuristic indicator based on rapid wrist acceleration toward another person's head/face region and head recoil — requires operator verification.",
+  },
+  potential_harassment: {
+    title: "Potential Harassment / Intrusive Contact Indicator",
+    badge: "Heuristic Harassment Signal",
+    disclaimer:
+      "Experimental heuristic indicator based on sustained intrusive proximity, unwanted arm/torso contact, or cornering cues — requires operator verification.",
+  },
+  potential_chain_snatching: {
+    title: "Potential Chain-Snatching / Grab-and-Flee Indicator",
+    badge: "Heuristic Snatching Signal",
+    disclaimer:
+      "Experimental heuristic indicator based on rapid reach toward another person's neck/upper-chest zone followed by rapid separation — requires operator verification.",
   },
   suspected_collapse: {
     title: "Suspected Collapse (5s Ground Confirmation)",
